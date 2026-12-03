@@ -2,6 +2,7 @@ package com.rfproximity.wifianalyzer.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -27,10 +28,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rfproximity.wifianalyzer.domain.model.TrackingTarget
@@ -117,14 +121,40 @@ fun ChannelSpectrumCard(
                 }
             }
 
-            Row(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(end = 4.dp, bottom = 22.dp)
+                        .layout { measurable, constraints ->
+                            val placeable = measurable.measure(constraints)
+                            layout(placeable.height, placeable.width) {
+                                placeable.place(
+                                    x = -(placeable.width - placeable.height) / 2,
+                                    y = (placeable.width - placeable.height) / 2
+                                )
+                            }
+                        }
+                        .graphicsLayer { rotationZ = -90f }
+                ) {
+                    Text(
+                        text = "Sinal (dBm)",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = labelColor
+                    )
+                }
+
                 Column(
                     modifier = Modifier
-                        .height(175.dp)
-                        .padding(end = 6.dp, bottom = 20.dp),
-                    verticalArrangement = Arrangement.SpaceBetween
+                        .height(178.dp)
+                        .padding(end = 6.dp, bottom = 22.dp),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.End
                 ) {
-                    listOf("-30", "-50", "-70", "-90").forEach { dbm ->
+                    listOf("-30", "-50", "-70", "-90", "-100").forEach { dbm ->
                         Text(
                             text = dbm,
                             style = MaterialTheme.typography.labelSmall,
@@ -136,9 +166,9 @@ fun ChannelSpectrumCard(
                 Canvas(
                     modifier = Modifier
                         .weight(1f)
-                        .height(175.dp)
+                        .height(178.dp)
                 ) {
-                    val chartBottom = size.height - 20.dp.toPx()
+                    val chartBottom = size.height - 22.dp.toPx()
                     val chartHeight = chartBottom.coerceAtLeast(40f)
                     val freqSpan = (spec.maxFreqMhz - spec.minFreqMhz).coerceAtLeast(1f)
                     val dbmRange = ChannelSpectrumMath.SPECTRUM_CEIL_DBM - ChannelSpectrumMath.SPECTRUM_FLOOR_DBM
@@ -252,6 +282,15 @@ fun ChannelSpectrumCard(
                     }
                 }
             }
+
+            Text(
+                text = "Canal Wi-Fi (${selectedBand.label})",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Medium,
+                color = labelColor,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Text(
                 text = "Canais recomendados (${selectedBand.label})",
