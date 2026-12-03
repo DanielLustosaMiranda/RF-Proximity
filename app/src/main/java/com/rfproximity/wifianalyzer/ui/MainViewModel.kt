@@ -34,6 +34,8 @@ class MainViewModel(
 
     fun setBandFilter(band: WifiBand?) = coordinator.setBandFilter(band)
 
+    fun setSpectrumBand(band: WifiBand) = coordinator.setSpectrumBand(band)
+
     fun selectTarget(target: TrackingTarget) = coordinator.selectTarget(target)
 
     fun setRunInBackground(enabled: Boolean) = coordinator.setRunInBackground(enabled)

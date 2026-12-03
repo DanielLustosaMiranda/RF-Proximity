@@ -100,6 +100,7 @@ class MainActivity : ComponentActivity() {
                     onToggleSmoothing = { enabled -> viewModel.setUseEmaSmoothing(enabled) },
                     onToggleBackground = { enabled -> handleBackgroundToggle(enabled) },
                     onSelectBand = { band -> viewModel.setBandFilter(band) },
+                    onSelectSpectrumBand = { band -> viewModel.setSpectrumBand(band) },
                     onSelectTarget = { target -> viewModel.selectTarget(target) }
                 )
             }

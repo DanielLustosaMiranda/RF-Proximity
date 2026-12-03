@@ -32,6 +32,7 @@ data class WifiApInfo(
     val ssid: String,
     val rssiDbm: Int,
     val frequencyMhz: Int,
+    val centerFrequencyMhz: Int,
     val channel: Int,
     val band: WifiBand,
     val securityLabel: String,

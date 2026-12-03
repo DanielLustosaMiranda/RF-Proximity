@@ -10,7 +10,9 @@ app/src/main/java/com/rfproximity/wifianalyzer/
 ├── MainActivity.kt                   # Host Compose, permissões em runtime e lifecycle
 ├── domain/
 │   ├── model/WifiModels.kt           # Modelos imutáveis de rede, scan, alvo e áudio
-│   └── rf/RfSignalMath.kt            # Funções puras: canais, EMA, proximidade, curva de bip, setores polares
+│   └── rf/
+│       ├── RfSignalMath.kt           # Canais, EMA, proximidade, curva de bip, setores polares
+│       └── ChannelSpectrumMath.kt    # Máscara espectral OFDM e recomendação de canais limpos
 ├── data/
 │   ├── wifi/WifiMonitorRepository.kt # WifiManager + NetworkCallback + BroadcastReceiver + throttling
 │   └── sensor/AzimuthSensorMonitor.kt# SensorManager (TYPE_ROTATION_VECTOR) para azimute 360°

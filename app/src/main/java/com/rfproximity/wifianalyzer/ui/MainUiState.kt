@@ -18,6 +18,7 @@ data class TrackingSessionState(
     val thresholdDbm: Int = RfSignalMath.DEFAULT_THRESHOLD_DBM,
     val useEmaSmoothing: Boolean = true,
     val bandFilter: WifiBand? = null,
+    val spectrumBand: WifiBand = WifiBand.BAND_2_4_GHZ,
     val currentRawRssiDbm: Int? = null,
     val currentSmoothedRssiDbm: Float? = null,
     val effectiveRssiDbm: Float? = null,

@@ -390,12 +390,14 @@ class WifiMonitorRepository(context: Context) {
             .map { result ->
                 val ssid = extractScanResultSsid(result)
                 val freqMhz = result.frequency
+                val centerFreqMhz = result.centerFreq0.takeIf { it > 0 } ?: freqMhz
                 val rssi = result.level
                 WifiApInfo(
                     bssid = result.BSSID,
                     ssid = ssid,
                     rssiDbm = rssi,
                     frequencyMhz = freqMhz,
+                    centerFrequencyMhz = centerFreqMhz,
                     channel = RfSignalMath.frequencyToChannel(freqMhz),
                     band = RfSignalMath.frequencyToBand(freqMhz),
                     securityLabel = RfSignalMath.parseSecurityLabel(result.capabilities.orEmpty()),

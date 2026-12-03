@@ -144,6 +144,10 @@ class RfTrackingCoordinator(
         _sessionState.update { it.copy(bandFilter = band) }
     }
 
+    fun setSpectrumBand(band: WifiBand) {
+        _sessionState.update { it.copy(spectrumBand = band) }
+    }
+
     fun clearPolarDiagram() {
         synchronized(polarBins) {
             polarBins.fill(null)

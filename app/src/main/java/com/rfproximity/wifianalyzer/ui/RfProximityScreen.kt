@@ -31,6 +31,7 @@ import com.rfproximity.wifianalyzer.domain.model.WifiApInfo
 import com.rfproximity.wifianalyzer.domain.model.WifiBand
 import com.rfproximity.wifianalyzer.ui.components.BandFilterRow
 import com.rfproximity.wifianalyzer.ui.components.BeepControlPanel
+import com.rfproximity.wifianalyzer.ui.components.ChannelSpectrumCard
 import com.rfproximity.wifianalyzer.ui.components.ErrorBanner
 import com.rfproximity.wifianalyzer.ui.components.NearbyApCard
 import com.rfproximity.wifianalyzer.ui.components.PermissionBannerCard
@@ -57,6 +58,7 @@ fun RfProximityScreen(
     onToggleSmoothing: (Boolean) -> Unit,
     onToggleBackground: (Boolean) -> Unit,
     onSelectBand: (WifiBand?) -> Unit,
+    onSelectSpectrumBand: (WifiBand) -> Unit,
     onSelectTarget: (TrackingTarget) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -188,6 +190,15 @@ fun RfProximityScreen(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+
+            item(key = "spectrum") {
+                ChannelSpectrumCard(
+                    allAps = env.nearbyAps,
+                    selectedBand = state.spectrumBand,
+                    target = state.target,
+                    onSelectBand = onSelectSpectrumBand
                 )
             }
 

@@ -40,6 +40,10 @@ Todo o ambiente foi instalado **exclusivamente em espaço de usuário** (sem alt
    - Utiliza o sensor de orientação do aparelho (`TYPE_ROTATION_VECTOR`) para associar o RSSI medido ao azimute (`0°–359°` em 36 setores de `10°`).
    - Ao girar lentamente no próprio eixo segurando o telefone junto ao corpo, o app traça o **lóbulo polar medido** (aproveitando a atenuação direcional do corpo/aparelho) e destaca o azimute de pico.
 
+4. **Espectro e Sobreposição de Canais (`ChannelSpectrumMath` + `ChannelSpectrumCard`)**:
+   - Plota curvas parabólicas de largura de banda (`20 / 40 / 80 / 160 / 320 MHz`, usando `centerFreq0` real de cada AP) nas bandas `2.4 GHz`, `5 GHz` e `6 GHz`.
+   - Calcula interferência por sobreposição espectral e recomenda os **3 canais mais limpos** da banda selecionada.
+
 ---
 
 ## Compilação, Testes e Execução via ADB
