@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RF Proximity / Wi-Fi Analyzer</string>
+    <string name="notification_channel_name">Rastreamento RF em Segundo Plano</string>
+    <string name="notification_channel_description">Mantém o monitoramento de sinal Wi-Fi e bips de proximidade ativos em segundo plano.</string>
+</resources>
